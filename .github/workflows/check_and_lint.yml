@@ -62,12 +62,14 @@ jobs:
         if: (matrix.os == 'ubuntu-latest')
       - name: Run cargo clippy (Android)
         if: (matrix.os == 'ubuntu-latest')
-        run: cargo clippy --target=armv7-linux-androideabi -- -D warnings
-        env:
-          CC: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi30-clang
-          CXX: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi30-clang++
-          AR: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar
-          RANLIB: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib
+        # The runner image drops old NDK versions, so take the newest one it has.
+        run: |
+          NDK_BIN="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CC="$NDK_BIN/armv7a-linux-androideabi30-clang"
+          export CXX="$NDK_BIN/armv7a-linux-androideabi30-clang++"
+          export AR="$NDK_BIN/llvm-ar"
+          export RANLIB="$NDK_BIN/llvm-ranlib"
+          cargo clippy --target=armv7-linux-androideabi -- -D warnings
       - name: Install Rust iOS Target
         run: rustup target add aarch64-apple-ios
         if: (matrix.os == 'macos-latest')

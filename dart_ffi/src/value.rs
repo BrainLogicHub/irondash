@@ -252,6 +252,7 @@ pub mod raw {
     }
 
     #[repr(C)]
+    #[allow(unpredictable_function_pointer_comparisons)]
     #[derive(Debug, Copy, Clone, PartialEq, Eq)]
     pub struct DartCObjectExternalTypedData {
         pub ty: DartTypedDataType,
@@ -264,6 +265,7 @@ pub mod raw {
     unsafe impl Send for DartCObjectExternalTypedData {}
 
     #[repr(C)]
+    #[allow(unpredictable_function_pointer_comparisons)]
     #[derive(Debug, Copy, Clone, PartialEq, Eq)]
     pub struct DartCObjectNativePointer {
         pub ptr: isize,
