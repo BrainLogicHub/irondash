@@ -17,6 +17,8 @@ pub type DartHandleFinalizer =
 pub type DartWeakPersistentHandle = *mut c_void;
 pub type DartHandle = *mut c_void;
 
+// The derive compares function pointers. Removing `PartialEq` would change the public API.
+#[allow(unpredictable_function_pointer_comparisons)]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DartFunctions {
     pub post_cobject: unsafe extern "C" fn(DartPort, *mut DartCObject) -> bool,
